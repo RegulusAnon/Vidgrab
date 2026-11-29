@@ -6,7 +6,6 @@
 YouTube · Instagram · TikTok · X/Twitter · Facebook · Reddit · Twitch · Vimeo · Dailymotion · and 1,800+ more sites via [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [gallery-dl](https://github.com/mikf/gallery-dl).
 
 [![CI](https://github.com/RegulusAnon/vidgrab/actions/workflows/ci.yml/badge.svg)](https://github.com/RegulusAnon/vidgrab/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Docker](https://img.shields.io/badge/docker-ready-2496ED)
 
