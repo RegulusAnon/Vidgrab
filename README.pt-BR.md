@@ -12,7 +12,7 @@ YouTube · Instagram · TikTok · X/Twitter · Facebook · Reddit · Twitch · V
 
 [🇺🇸 English](README.md) · 🇧🇷 Português
 
-<img src="docs/screenshot.png" alt="Interface web do VidGrab" width="720">
+<img src="docs/screenshot-pt.png" alt="Interface web do VidGrab" width="720">
 
 </div>
 
@@ -100,7 +100,7 @@ vidgrab serve --open               # interface web em http://127.0.0.1:8000
 
 Os downloads em andamento sobrevivem a um recarregamento da página; o histórico fica no `localStorage` do navegador e pode ser apagado a qualquer momento.
 
-<img src="docs/screenshot-mobile.png" alt="Versão mobile" width="220">
+<img src="docs/screenshot-mobile-pt.png" alt="Versão mobile" width="220">
 
 ## Uso — linha de comando (CLI)
 
