@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="VidGrab — baixe vídeos de praticamente qualquer site (yt-dlp).">
+  <title>VidGrab</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="VidGrab">
+      <img src="/static/favicon.svg" alt="" width="32" height="32">
+      <span>Vid<strong>Grab</strong></span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-i18n="hero.title">Baixe vídeos de praticamente qualquer site</h1>
+      <p class="muted" data-i18n="hero.subtitle">YouTube, Instagram, TikTok, X, Facebook, Reddit, Twitch, Vimeo e mais de 1.800 outros sites.</p>
+    </section>
+
+    <form id="download-form" class="card" autocomplete="off" novalidate>
+      <div class="field">
+        <div class="field-head">
+          <label for="urls" data-i18n="input.label">Links</label>
+          <div class="field-actions">
+            <button type="button" class="link-btn" id="paste-btn" data-i18n="input.paste">Colar</button>
+            <button type="button" class="link-btn" id="clear-btn" data-i18n="input.clear">Limpar</button>
+          </div>
+        </div>
+        <textarea id="urls" name="urls" rows="3" spellcheck="false" data-i18n-placeholder="input.placeholder"
+          placeholder="Cole aqui um ou mais links (um por linha)"></textarea>
+        <ul id="detected" class="chips" aria-live="polite"></ul>
+      </div>
+
+      <fieldset class="field">
+        <legend data-i18n="opt.quality">Qualidade</legend>
+        <div class="segmented" id="quality">
+          <label><input type="radio" name="quality" value="best" checked><span data-i18n="q.best">Melhor</span></label>
+          <label><input type="radio" name="quality" value="1080"><span>1080p</span></label>
+          <label><input type="radio" name="quality" value="720"><span>720p</span></label>
+          <label><input type="radio" name="quality" value="480"><span>480p</span></label>
+          <label><input type="radio" name="quality" value="audio_mp3"><span data-i18n="q.audio_mp3">Áudio MP3</span></label>
+          <label><input type="radio" name="quality" value="audio_m4a"><span data-i18n="q.audio_m4a">Áudio M4A</span></label>
+        </div>
+      </fieldset>
+
+      <div class="options-row">
+        <label class="select-field">
+          <span data-i18n="opt.subtitles">Legendas</span>
+          <select id="subtitles" name="subtitles">
+            <option value="none" data-i18n="subs.none">Sem legendas</option>
+            <option value="embed" data-i18n="subs.embed">Embutidas no vídeo</option>
+            <option value="file" data-i18n="subs.file">Arquivo .srt separado</option>
+          </select>
+        </label>
+        <label class="toggle" id="playlist-toggle">
+          <input type="checkbox" id="playlist" name="playlist">
+          <span class="switch" aria-hidden="true"></span>
+          <span data-i18n="opt.playlist">Baixar playlist inteira</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="autosave" checked>
+          <span class="switch" aria-hidden="true"></span>
+          <span data-i18n="opt.autosave">Salvar automaticamente</span>
+        </label>
+      </div>
+
+      <button type="submit" class="primary" id="submit-btn">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5z"/></svg>
+        <span data-i18n="btn.download">Baixar</span>
+      </button>
+      <p class="hint muted" data-i18n="input.hint">Dica: Ctrl+Enter para baixar.</p>
+    </form>
+
+    <section class="section" aria-labelledby="jobs-title">
+      <h2 id="jobs-title" data-i18n="jobs.title">Downloads</h2>
+      <div id="jobs" class="jobs" aria-live="polite"></div>
+      <p id="jobs-empty" class="empty muted" data-i18n="jobs.empty">Nenhum download ainda. Cole um link acima para começar.</p>
+    </section>
+
+    <section class="section" aria-labelledby="history-title">
+      <div class="section-head">
+        <h2 id="history-title" data-i18n="history.title">Histórico recente</h2>
+        <button type="button" class="link-btn" id="history-clear" data-i18n="history.clear">Limpar histórico</button>
+      </div>
+      <ul id="history" class="history"></ul>
+      <p id="history-empty" class="empty muted" data-i18n="history.empty">Seu histórico aparece aqui (salvo apenas neste navegador).</p>
+    </section>
+  </main>
+
+  <footer class="footer muted">
+    <p id="footer-disclaimer" data-i18n="footer.disclaimer">Apenas para uso pessoal.</p>
+    <p>
+      <button type="button" class="link-btn" id="terms-open" data-i18n="footer.terms">Termos de uso</button>
+      · <a href="https://github.com/RegulusAnon/vidgrab" rel="noopener" target="_blank" data-i18n="footer.source">Código-fonte</a>
+      · <a href="/api/docs" data-i18n="footer.api">API</a>
+      · <span id="version"></span>
+    </p>
+  </footer>
+
+  <!-- Terms of use (first visit) -->
+  <dialog id="terms-dialog" class="dialog">
+    <form method="dialog">
+      <h2 data-i18n="terms.title">Antes de começar</h2>
+      <ul class="terms-list">
+        <li data-i18n="terms.personal">Esta ferramenta é apenas para uso pessoal.</li>
+        <li data-i18n="terms.responsibility">Você é o único responsável pelo que baixa.</li>
+        <li data-i18n="terms.adult">Conteúdo adulto é exclusivo para maiores de 18 anos.</li>
+        <li data-i18n="terms.storage">Os arquivos ficam no servidor apenas temporariamente.</li>
+      </ul>
+      <div class="dialog-actions">
+        <button value="accept" class="primary" data-i18n="terms.accept">Entendi e concordo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 18+ confirmation -->
+  <dialog id="adult-dialog" class="dialog">
+    <form method="dialog">
+      <h2><span class="badge adult">18+</span> <span data-i18n="adult.title">Conteúdo adulto</span></h2>
+      <p data-i18n="adult.body">Um ou mais links são de conteúdo adulto.</p>
+      <div class="dialog-actions">
+        <button value="cancel" class="ghost" data-i18n="adult.cancel">Cancelar</button>
+        <button value="confirm" class="primary" data-i18n="adult.confirm">Tenho 18 anos ou mais</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Access token (optional, private instances) -->
+  <dialog id="token-dialog" class="dialog">
+    <form method="dialog" id="token-form">
+      <h2 data-i18n="token.title">Acesso restrito</h2>
+      <p data-i18n="token.body">Esta instância exige um token de acesso.</p>
+      <label class="select-field">
+        <span data-i18n="token.label">Token</span>
+        <input type="password" id="token-input" autocomplete="current-password" required>
+      </label>
+      <p class="error-text" id="token-error" hidden data-i18n="token.invalid">Token inválido.</p>
+      <div class="dialog-actions">
+        <button value="submit" class="primary" data-i18n="token.submit">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <template id="job-template">
+    <article class="job">
+      <div class="thumb"><img alt="" loading="lazy" referrerpolicy="no-referrer"><span class="thumb-icon" aria-hidden="true"></span></div>
+      <div class="job-body">
+        <div class="job-top">
+          <span class="badge platform"></span>
+          <span class="badge adult" hidden>18+</span>
+          <span class="status"></span>
+        </div>
+        <h3 class="job-title"></h3>
+        <p class="job-url muted"></p>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="bar"></div></div>
+        <p class="job-meta muted"></p>
+        <p class="job-warning" hidden></p>
+        <p class="job-error" hidden></p>
+        <div class="job-actions"></div>
+        <ul class="job-files" hidden></ul>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

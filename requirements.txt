@@ -1,0 +1,9 @@
+# Runtime dependencies (same as pyproject.toml).
+# yt-dlp changes fast because sites change fast: keep it up to date
+#   pip install -U "yt-dlp[default]"
+# The [default] extra installs yt-dlp-ejs (needed for YouTube), mutagen, brotli, certifi, etc.
+yt-dlp[default]>=2026.11.23
+gallery-dl>=1.32
+fastapi>=0.115
+uvicorn[standard]>=0.30
+rich>=13.7

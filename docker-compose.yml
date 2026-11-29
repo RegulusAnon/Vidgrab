@@ -1,0 +1,35 @@
+services:
+  vidgrab:
+    build: .
+    image: vidgrab:latest
+    container_name: vidgrab
+    restart: unless-stopped
+    ports:
+      # Only reachable from this machine. For a public deploy, put a reverse
+      # proxy (Caddy/Nginx/Traefik) in front and see "Deploy" in the README.
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      VIDGRAB_DATA_DIR: /data
+    volumes:
+      # Temporary files only; wiped on every start and cleaned up automatically.
+      - vidgrab-tmp:/data
+      # Optional: cookies for login-only content (see README).
+      # - ./cookies.txt:/config/cookies.txt:ro
+    # Downloads are CPU/network heavy: keep the container in check.
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 1g
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /home/vidgrab/.cache
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  vidgrab-tmp:

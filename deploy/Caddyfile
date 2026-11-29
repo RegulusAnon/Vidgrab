@@ -1,0 +1,9 @@
+# Automatic HTTPS with Caddy. Replace the domain and run:
+#   docker compose -f docker-compose.yml -f deploy/docker-compose.caddy.yml up -d
+video.example.com {
+	encode zstd gzip
+	reverse_proxy vidgrab:8000 {
+		# Server-Sent Events (progress) must not be buffered.
+		flush_interval -1
+	}
+}

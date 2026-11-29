@@ -1,0 +1,23 @@
+# Overlay that adds Caddy (automatic HTTPS) in front of VidGrab.
+#   docker compose -f docker-compose.yml -f deploy/docker-compose.caddy.yml up -d
+services:
+  vidgrab:
+    ports: !reset []
+    environment:
+      VIDGRAB_TRUST_PROXY_HEADERS: "true"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [vidgrab]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  caddy-data:
+  caddy-config:
