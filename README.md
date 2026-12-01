@@ -15,9 +15,6 @@ YouTube · Instagram · TikTok · X/Twitter · Facebook · Reddit · Twitch · V
 
 </div>
 
-> [!WARNING]
-> **Personal use only.** You alone are responsible for complying with each platform's terms of service and the copyright laws of your country. Adult content is **strictly for people 18 and older**. Files are processed temporarily and deleted from the server automatically. Read the full [legal notice](DISCLAIMER.md).
-
 ---
 
 ## Contents
