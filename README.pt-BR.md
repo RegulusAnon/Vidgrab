@@ -16,9 +16,6 @@ YouTube · Instagram · TikTok · X/Twitter · Facebook · Reddit · Twitch · V
 
 </div>
 
-> [!WARNING]
-> **Uso pessoal apenas.** Você é o único responsável por respeitar os termos de serviço de cada plataforma e as leis de direitos autorais do seu país. Conteúdo adulto é **exclusivo para maiores de 18 anos**. Os arquivos são processados temporariamente e apagados do servidor automaticamente. Leia o [aviso legal completo](DISCLAIMER.md).
-
 ---
 
 ## Sumário
